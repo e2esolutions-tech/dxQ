@@ -5,10 +5,10 @@
 //! pushes an immutable [`Snapshot`] through an `mpsc` channel. The
 //! worker asks egui to repaint whenever fresh data lands.
 //!
-//! Response structs mirror the JSON the collector serves
-//! (`web/src/types/dxq.ts` is the canonical view). `asset_kind`
-//! deserializes straight into [`dxq_core::AssetKind`] so the desktop
-//! client shares the schema's closed enum rather than re-spelling it.
+//! Response structs mirror the JSON the collector serves (see
+//! `docs/crypto-event-schema.md`). `asset_kind` deserializes straight
+//! into [`dxq_core::AssetKind`] so the desktop client shares the
+//! schema's closed enum rather than re-spelling it.
 
 use std::path::PathBuf;
 use std::sync::mpsc::Sender;

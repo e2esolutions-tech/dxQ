@@ -8,9 +8,9 @@
 #
 # Without overrides the stack is two services on a shared
 # network: `postgres` (the durable event store) and
-# `dxq-server` (the axum collector). The web UI, the KME
-# emulator, and the source-module agents (dxq-net, dxq-qkd)
-# point at this collector and run either next to it via
+# `dxq-server` (the axum collector). The KME emulator and the
+# source-module agents (dxq-net, dxq-qkd), plus the dxq-desktop
+# client, point at this collector and run either next to it via
 # additional compose services or as separate processes on the
 # host. They are out of scope for the V1 single-host install.
 

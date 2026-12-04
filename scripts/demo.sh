@@ -11,8 +11,8 @@
 #   4. Run `dxq-net from-zgrab` over the bundled fixture, forwarding
 #      the resulting events to the same collector — gives the
 #      dashboard a small but realistic asset list.
-#   5. Print the dashboard URLs (assumes `npm run dev` is running
-#      separately under web/).
+#   5. Print the REST API URLs (and the dxq-desktop command for a
+#      native UI over the same collector).
 #
 # Stop with Ctrl-C; the trap cleans up all child processes.
 
@@ -104,7 +104,7 @@ echo "[demo] up and seeded."
 echo
 echo "  Posture API:    http://127.0.0.1:8090/v1/posture"
 echo "  Inventory API:  http://127.0.0.1:8090/v1/inventory"
-echo "  Dashboard dev:  cd web && npm run dev  (proxies to 8090)"
+echo "  Desktop UI:     cd crates/dxq-desktop && cargo run -- --collector http://127.0.0.1:8090"
 echo
 echo "Tailing the collector + emulator logs. Ctrl-C to stop everything."
 tail -n +1 -F /tmp/dxq-server.log /tmp/dxq-qkd.log /tmp/dxq-kme.log /tmp/dxq-net.log

@@ -101,11 +101,11 @@ render it.
                ▼
 ┌────────────────────── presentation plane ───────────────────────────┐
 │                                                                     │
-│  dxQ UI (React + Vite)                                            │
-│    • Posture dashboard (org-level rollup)                           │
-│    • Asset inventory (filterable, by module)                        │
-│    • Migration roadmap (assets sorted by risk × effort)             │
-│    • Module status (which agents are reporting, last-seen, etc.)    │
+│  dxq-desktop (native egui client)                                  │
+│    • Posture dashboard (org-level rollup) + org_q trend             │
+│    • Asset inventory + BLOCKED set (filterable, by module)          │
+│    • PQ migration recommendations (per asset, cost-ranked)          │
+│    • TLS-stack × algorithm compatibility matrix                     │
 │                                                                     │
 └─────────────────────────────────────────────────────────────────────┘
 ```
@@ -122,11 +122,12 @@ render it.
   Rust binaries in production from us; dxQ fits the same operational
   model.
 
-The UI is React + Vite (not Leptos) because the dashboard is
-analytics-heavy (charts, filters, drill-downs). React's ecosystem for
-this is unmatched, and we already maintain a React codebase in
-`cortexdns-ui`. Reusing components and conventions is worth the
-language-boundary tax.
+The UI is `dxq-desktop`, a native egui/eframe client — pure Rust, one
+binary, no separate web toolchain, sharing `dxq-core`'s schema types
+directly with the rest of the workspace. It talks to the collector
+over the same read-only REST API any client would. (An earlier
+React + Vite web dashboard was retired in favour of a single
+Rust-everywhere interface.)
 
 ## 5. Storage choices (V1 → V5)
 

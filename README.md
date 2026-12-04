@@ -90,8 +90,8 @@ All of the above have shipped across the V1-V5 milestones; see
                               └─────┘
                                  │
                           ┌──────┴──────┐
-                          │  dxQ UI   │  posture dashboard,
-                          │  (React)    │  migration roadmap
+                          │ dxq-desktop │  posture dashboard,
+                          │   (egui)    │  migration roadmap
                           └─────────────┘
 ```
 
@@ -156,7 +156,6 @@ dxQ/
 │   ├── module-net.md
 │   ├── module-chain.md
 │   └── posture-rollup.md
-├── web/                      # React + Vite UI
 ├── Dockerfile                # multi-stage build, single-host runtime
 └── compose.yaml              # docker compose up brings dxq-server live
 ```

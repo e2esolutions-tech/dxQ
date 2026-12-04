@@ -52,10 +52,10 @@ actual QKD links) are the most valuable contributions today.
 - Describe what the change does and how to verify it. A short
   test plan (commands + expected output) is enough for most
   PRs.
-- If you change `crates/dxq-core/src/event.rs`, audit the
-  schema-version impact and document what downstream consumers
-  (`dxq-server`, the React UI types, `bindings/`) need to
-  regenerate.
+- If you change the `crypto_inventory_event` schema in
+  `crates/dxq-core`, audit the schema-version impact and document
+  what downstream consumers (`dxq-server`, `dxq-desktop`) need to
+  update.
 - One reviewer approval gets you merged. Squash-merge is the
   default.
 

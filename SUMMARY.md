@@ -46,7 +46,7 @@ commodity hardware — a single Rust workspace:
   AWS KMS, smart cards), and QKD (ETSI GS QKD 014 + a reusable
   Key-Management-Entity emulator).
 - A posture rollup library, an axum collector with a REST API
-  and Postgres backend, and a React dashboard.
+  and Postgres backend, and a native desktop (egui) client.
 - A V5 crypto-agility / PQ-migration recommendations engine
   (per-asset replacements, an org-level roadmap projector, a
   TLS-stack compatibility matrix, and a regulator-deadline

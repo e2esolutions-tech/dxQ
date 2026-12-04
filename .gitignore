@@ -15,9 +15,6 @@ data/
 !.env.example
 
 # UI
-web/node_modules/
-web/dist/
-web/.vite/
 
 # Rust
 **/*.rs.bk

@@ -76,7 +76,7 @@ testcontainers-modules = { version = "0.11", features = ["postgres"] }
 maintainer = "e2e Solutions <info@e2esolutions.tech>"
 copyright = "2025-2026 e2e Solutions"
 license-file = ["../../LICENSE", "0"]
-extended-description = "Receives crypto_inventory_event records from dxq-net, dxq-cert, dxq-chain and dxq-id agents over mTLS, persists them (in-memory or PostgreSQL), and serves the inventory / posture / recommendations / agility endpoints plus the React dashboard."
+extended-description = "Receives crypto_inventory_event records from dxq-net, dxq-cert, dxq-chain and dxq-id agents over mTLS, persists them (in-memory or PostgreSQL), and serves the inventory / posture / recommendations / agility REST endpoints consumed by the dxq-desktop client."
 section = "net"
 priority = "optional"
 depends = "$auto, adduser"

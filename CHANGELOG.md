@@ -25,6 +25,16 @@ under development and the tag scheme will land with the V1 cut.
   live on the maintainer's disk while under review. The CI paper
   job and the release paper-bundle job were removed.
 
+### Removed
+
+- **React + Vite web dashboard.** The `web/` SPA was retired in
+  favour of a single Rust-everywhere interface — the native
+  `dxq-desktop` (egui) client now covers the same surface (posture,
+  inventory, BLOCKED, trend, recommendations, compat matrix). The CI
+  `web` build job, the Docker/compose web references, and the
+  `web/src/types` TypeScript mirror are gone; the collector was never
+  serving the SPA, so no server routes changed.
+
 ### Added
 
 - **V6 — adoption measurement + trend.** SSH PQ-KEX observation
@@ -40,9 +50,9 @@ under development and the tag scheme will land with the V1 cut.
 - **`dxq-desktop` — mTLS + recommendations/compat views** (SEZ-35).
   Client-cert auth for the mTLS collector listener
   (`--client-cert`/`--client-key`/`--ca-cert`, with an mTLS header
-  badge), plus two new views at parity with the web dashboard: the
-  per-asset PQ migration **Recommendations** and the TLS-stack ×
-  algorithm **Compat matrix**.
+  badge), plus two new views bringing it to full parity with the
+  (now retired) web dashboard: the per-asset PQ migration
+  **Recommendations** and the TLS-stack × algorithm **Compat matrix**.
 - **Operator polish — systemd units + multi-host deploy
   runbook** (SEZ-24). `dist/systemd/` ships
   production-default unit files for the four

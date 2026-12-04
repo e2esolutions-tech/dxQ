@@ -6,9 +6,6 @@
 
 target/
 node_modules/
-web/node_modules/
-web/dist/
-web/.vite/
 
 # Generated / scratch
 bindings/
