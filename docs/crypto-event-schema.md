@@ -94,7 +94,7 @@ holding only 1 (sig).
 ### Algorithm naming guide
 
 - **Classical asymmetric:** `ECDSA-P256`, `ECDSA-secp256k1`, `RSA-2048`, `Ed25519`, `X25519`, `DH-2048`.
-- **Post-quantum:** `Kyber512` / `Kyber768` / `Kyber1024`, `ML-KEM-512` / `ML-KEM-768` / `ML-KEM-1024` (the FIPS-203 names are preferred), `Dilithium2` / `Dilithium3` / `Dilithium5`, `ML-DSA-44` / `ML-DSA-65` / `ML-DSA-87`, `SPHINCS+-SHA2-128s`, `Falcon-512`.
+- **Post-quantum:** `Kyber512` / `Kyber768` / `Kyber1024`, `ML-KEM-512` / `ML-KEM-768` / `ML-KEM-1024` (the FIPS-203 names are preferred), `HQC-128` / `HQC-192` / `HQC-256` (code-based KEM, NIST's fifth selection, FIPS 207 forthcoming), `Dilithium2` / `Dilithium3` / `Dilithium5`, `ML-DSA-44` / `ML-DSA-65` / `ML-DSA-87`, `SPHINCS+-SHA2-128s`, `Falcon-512`.
 - **Symmetric:** `AES-128-GCM`, `AES-256-GCM`, `ChaCha20-Poly1305`, `AES-256-CBC` (deprecated; flag).
 - **Hash:** `SHA-256`, `SHA-384`, `SHA3-256`, `SHA-1` (deprecated; flag), `MD5` (deprecated; flag).
 

@@ -183,10 +183,19 @@ pub fn primitive_from_supported_group(name: &str) -> Option<Primitive> {
         "ffdhe2048" => ("DHE-2048", Some(false), None),
         "ffdhe3072" => ("DHE-3072", Some(false), None),
         "ffdhe4096" => ("DHE-4096", Some(false), None),
-        // ML-KEM (FIPS 203) — pure PQ
+        // ML-KEM (FIPS 203) — pure PQ, structured-lattice family
         "MLKEM512" | "mlkem512" | "ML-KEM-512" => ("ML-KEM-512", Some(true), Some(NistLevel::L1)),
         "MLKEM768" | "mlkem768" | "ML-KEM-768" => ("ML-KEM-768", Some(true), Some(NistLevel::L3)),
         "MLKEM1024" | "mlkem1024" | "ML-KEM-1024" => ("ML-KEM-1024", Some(true), Some(NistLevel::L5)),
+        // HQC (NIST's fifth selection, March 2025; FIPS 207 forthcoming)
+        // — a code-based KEM (Hamming Quasi-Cyclic) resting on a
+        // *different* hardness family (error-correcting codes) than the
+        // ML-KEM lattice line. NIST selected it as a diversity hedge so
+        // a future break of structured lattices doesn't sink every KEM.
+        // HQC-128/192/256 target NIST categories 1/3/5.
+        "HQC128" | "hqc128" | "HQC-128" => ("HQC-128", Some(true), Some(NistLevel::L1)),
+        "HQC192" | "hqc192" | "HQC-192" => ("HQC-192", Some(true), Some(NistLevel::L3)),
+        "HQC256" | "hqc256" | "HQC-256" => ("HQC-256", Some(true), Some(NistLevel::L5)),
         // Hybrid PQ groups (the post-quantum migration deployment pattern)
         "X25519MLKEM768" | "x25519mlkem768" | "X25519Kyber768Draft00" => {
             ("X25519+ML-KEM-768", Some(true), Some(NistLevel::L3))
@@ -309,6 +318,24 @@ mod tests {
         assert_eq!(p.algorithm, "X25519+ML-KEM-768");
         assert_eq!(p.pq_resistant, Some(true));
         assert_eq!(p.nist_classification, Some(NistLevel::L3));
+    }
+
+    #[test]
+    fn supported_group_hqc_maps_to_code_based_pq_with_level() {
+        // HQC is a code-based KEM (NIST's 5th selection) — a different
+        // hardness family from the ML-KEM lattice line.
+        let p = primitive_from_supported_group("HQC-192").unwrap();
+        assert_eq!(p.algorithm, "HQC-192");
+        assert_eq!(p.pq_resistant, Some(true));
+        assert_eq!(p.nist_classification, Some(NistLevel::L3));
+        assert_eq!(
+            primitive_from_supported_group("hqc128").unwrap().nist_classification,
+            Some(NistLevel::L1)
+        );
+        assert_eq!(
+            primitive_from_supported_group("HQC256").unwrap().nist_classification,
+            Some(NistLevel::L5)
+        );
     }
 
     #[test]
